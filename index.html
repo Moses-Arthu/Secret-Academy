@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>EduSmart | The Secret Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #bc13fe;
+            --glass: rgba(255, 255, 255, 0.1);
+            --bg: #050505;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+        body {
+            background: var(--bg);
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* THE GLOWING BACKGROUND */
+        .bg-glow {
+            position: absolute; width: 400px; height: 400px;
+            background: radial-gradient(circle, var(--neon-blue) 0%, transparent 70%);
+            filter: blur(80px); opacity: 0.2; border-radius: 50%;
+            animation: move 10s infinite alternate; z-index: -1;
+        }
+        @keyframes move { from { transform: translate(-50%, -50%); } to { transform: translate(50%, 50%); } }
+
+        /* THE POWERFUL LOGIN */
+        #login-portal {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 0 50px rgba(0, 242, 255, 0.1);
+            transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        h1.glitch {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(1.5rem, 8vw, 3rem);
+            text-transform: uppercase;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .input-group { margin: 15px 0; }
+        input {
+            background: transparent; border: none; border-bottom: 2px solid rgba(255,255,255,0.2);
+            color: white; padding: 12px; width: 80%; font-size: 1.1rem; outline: none;
+            transition: 0.4s; text-align: center;
+        }
+        input:focus { border-color: var(--neon-blue); width: 95%; }
+
+        .btn-enter {
+            background: white; color: black; border: none;
+            padding: 15px 40px; border-radius: 50px; font-weight: 700;
+            cursor: pointer; text-transform: uppercase; letter-spacing: 2px;
+            transition: 0.3s; margin-top: 20px;
+        }
+        .btn-enter:hover { transform: scale(1.05); box-shadow: 0 0 30px var(--neon-blue); }
+
+        /* THE ORIGINAL NEURAL SIDEBAR */
+        #dashboard {
+            display: none; width: 95vw; height: 90vh;
+            background: rgba(10, 10, 10, 0.85);
+            border-radius: 30px; border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden; opacity: 0; transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .sidebar {
+            width: 80px; background: rgba(255,255,255,0.03);
+            display: flex; flex-direction: column; align-items: center; padding: 30px 0;
+            gap: 30px; transition: 0.4s; border-right: 1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar:hover { width: 100px; }
+        
+        .nav-icon {
+            width: 50px; height: 50px; background: var(--glass);
+            border-radius: 15px; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; font-size: 1.5rem;
+            transition: 0.3s;
+        }
+        .nav-icon:hover { background: var(--neon-blue); color: black; }
+
+        /* THE ARENA & MODULES */
+        main { flex: 1; padding: clamp(20px, 5vw, 60px); overflow-y: auto; position: relative; }
+        
+        .tab { animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .secret-box {
+            background: linear-gradient(135deg, #111, #222);
+            padding: clamp(20px, 4vw, 40px); border-radius: 25px; border-left: 5px solid var(--neon-purple);
+            margin-top: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* MATH OVERLOAD DESIGN */
+        #equation { font-family: 'Syncopate'; font-size: clamp(2.5rem, 15vw, 5rem); margin: 20px 0; color: white; text-shadow: 0 0 20px var(--neon-blue); }
+        .game-input {
+            background: rgba(255,255,255,0.05); border: 2px solid var(--neon-blue);
+            color: white; font-size: 2.5rem; width: 180px; text-align: center;
+            border-radius: 15px; padding: 10px; outline: none;
+        }
+
+        .hidden { display: none !important; }
+        .visible { display: flex !important; opacity: 1 !important; transform: translateY(0) !important; }
+
+        /* MOBILE FIX FOR SIDEBAR */
+        @media (max-width: 600px) {
+            #dashboard { flex-direction: column; height: 95vh; }
+            .sidebar { width: 100%; height: 70px; flex-direction: row; justify-content: space-around; padding: 0; order: 2; }
+            main { order: 1; padding: 20px; }
+            .sidebar:hover { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div id="login-portal">
+        <h1 class="glitch">MOSES ARTHUR</h1>
+        <p style="color: #666; letter-spacing: 2px; font-size: 0.8rem;">AUTHORIZED PERSONNEL ONLY</p>
+        <div class="input-group">
+            <input type="text" id="user" placeholder="IDENTITY">
+        </div>
+        <div class="input-group">
+            <input type="password" id="pass" placeholder="ACCESS KEY">
+        </div>
+        <button class="btn-enter" onclick="unlock()">Authenticate</button>
+    </div>
+
+    <div id="dashboard">
+        <nav class="sidebar">
+            <div class="nav-icon" title="Learning" onclick="showTab('study')">📚</div>
+            <div class="nav-icon" title="Math Arena" onclick="showTab('game')">🎮</div>
+            <div class="nav-icon" title="Secrets" onclick="showTab('secrets')">🗝️</div>
+            <div class="nav-icon" title="Logout" style="margin-top: auto; color: #ff0055;" onclick="location.reload()">🔒</div>
+        </nav>
+
+        <main>
+            <div id="study-tab" class="tab">
+                <h2 style="font-size: 2.5rem; font-family: 'Syncopate';">Neural Feed</h2>
+                <div class="secret-box">
+                    <h3>Welcome, Initiate.</h3>
+                    <p style="color: #aaa; margin-top: 10px;">Your neural link is active. Access the Math Arena via the controller icon to increase your XP.</p>
+                </div>
+            </div>
+
+            <div id="game-tab" class="tab hidden" style="text-align: center;">
+                <h2 style="font-family: 'Syncopate'; font-size: 1.5rem; color: var(--neon-blue);">Math Arena</h2>
+                <p style="margin-bottom: 20px;">Score: <span id="score">0</span> | Time: <span id="timer">30</span>s</p>
+                <div id="equation">-- × --</div>
+                <input type="number" id="ans" class="game-input" placeholder="?">
+                <div style="margin-top: 20px;">
+                    <button class="btn-enter" id="start-btn" onclick="startGame()">Start Link</button>
+                </div>
+            </div>
+
+            <div id="secrets-tab" class="tab hidden">
+                <h2 style="font-size: 2.5rem; font-family: 'Syncopate';">Secrets</h2>
+                <div class="secret-box">
+                    <p id="secret-text">Click to reveal a forbidden learning hack.</p>
+                    <button class="btn-enter" style="font-size: 0.8rem; padding: 10px 20px;" onclick="getSecret()">Decrypt</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function unlock() {
+            if(document.getElementById('pass').value === "123") {
+                document.getElementById('login-portal').style.transform = 'scale(0.8) translateY(-100px)';
+                document.getElementById('login-portal').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-portal').classList.add('hidden');
+                    document.getElementById('dashboard').classList.add('visible');
+                }, 600);
+            }
+        }
+
+        function showTab(id) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.add('hidden'));
+            document.getElementById(id + '-tab').classList.remove('hidden');
+        }
+
+        // MATH GAME LOGIC
+        let score = 0, timeLeft = 30, currentAns = 0, timer;
+
+        function startGame() {
+            score = 0; timeLeft = 30;
+            document.getElementById('score').innerText = score;
+            document.getElementById('start-btn').classList.add('hidden');
+            document.getElementById('ans').focus();
+            nextQ();
+            clearInterval(timer);
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').innerText = timeLeft;
+                if(timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Training Complete. Final Score: " + score);
+                    document.getElementById('start-btn').classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        function nextQ() {
+            let n1 = Math.floor(Math.random() * 10) + 2;
+            let n2 = Math.floor(Math.random() * 10) + 2;
+            currentAns = n1 * n2;
+            document.getElementById('equation').innerText = n1 + " × " + n2;
+            document.getElementById('ans').value = "";
+        }
+
+        document.getElementById('ans').addEventListener('input', (e) => {
+            if(parseInt(e.target.value) === currentAns) {
+                score += 100;
+                document.getElementById('score').innerText = score;
+                nextQ();
+            }
+        });
+
+        // THE EXPANDED SECRET DATABASE
+const secretsList = [
+    "🧠 THE FEYNMAN TRICK: If you can't explain it to a 6-year-old, you don't understand it.",
+    "⏳ THE 5-MINUTE RULE: Tell your brain you'll only work for 5 mins. The hardest part is starting.",
+    "🍎 BRAIN FUEL: Blueberries and walnuts are proven to increase focus during exams.",
+    "😴 POWER NAP: A 20-minute nap at 2 PM increases cognitive function by 40%.",
+    "📚 ACTIVE RECALL: Testing yourself once is better than reading a book five times.",
+    "🌀 SPACED REPETITION: Review notes after 1 hour, then 1 day, then 1 week to never forget.",
+    "🎼 THE MOZART EFFECT: Listening to 60 BPM classical music helps the brain absorb data.",
+    "🚿 SHOWER THOUGHTS: Your best ideas come when you're relaxed because of dopamine flow.",
+    "📵 DIGITAL FAST: Leaving your phone in another room increases your IQ by up to 10 points during study.",
+    "✍️ HANDWRITING WIN: You remember 50% more when you write with a pen vs. typing on a laptop.",
+    "🥤 HYDRATION HACK: Even 2% dehydration causes a massive drop in math solving speed.",
+    "🧘 NEURAL CALM: 3 deep breaths before an exam lowers cortisol and stops 'blanking'.",
+    "🌓 SLEEP SYNC: Your brain 'washes' toxins out while you sleep—missing sleep is like skipping a brain-wash.",
+    "🎯 THE 80/20 RULE: 80% of your exam results come from 20% of the textbook. Find that 20%.",
+    "🗣️ TEACH TO LEARN: Teaching a friend is the fastest way to master a complex subject.",
+    "🎨 COLOR CODING: Using 3 specific colors in notes improves visual memory recall by 75%.",
+    "🕒 THE POMODORO: 25 mins work, 5 mins play. Your brain cannot focus longer than 90 mins total.",
+    "🧱 THE ZEIGARNIK EFFECT: Unfinished tasks stick in your brain. Write them down to 'close the tab'.",
+    "👃 SCENT MEMORY: Smell a specific gum while studying, then smell it during the test to trigger memory.",
+    "🚶 WALKING BOOST: A 10-minute walk increases creative brain output by 60%."
+];
+
+function getSecret() {
+    const secretText = document.getElementById('secret-text');
+    const secretTitle = document.getElementById('secret-title');
+    
+    // Playful Glitch Effect
+    secretText.innerText = "DECRYPTING...";
+    secretText.style.color = "var(--neon-purple)";
+    
+    setTimeout(() => {
+        // Pick a random secret
+        const randomSecret = secretsList[Math.floor(Math.random() * secretsList.length)];
+        
+        // Update UI
+        secretTitle.innerText = "ACCESS GRANTED";
+        secretTitle.style.color = "var(--neon-blue)";
+        
+        secretText.innerText = randomSecret;
+        secretText.style.color = "white";
+        
+        // Add a subtle entrance animation
+        secretText.style.animation = "none";
+        void secretText.offsetWidth; // trigger reflow
+        secretText.style.animation = "fadeIn 0.5s ease";
+    }, 600);
+}
+
+        function getSecret() {
+            document.getElementById('secret-text').innerText = secretsList[Math.floor(Math.random() * secretsList.length)];
+            document.getElementById('secret-text').style.color = "var(--neon-blue)";
+        }
+    </script>
+</body>
+</html>
